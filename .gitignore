@@ -1,3 +1,7 @@
+# Base de datos local de pedidos (se crea al ejecutar la app)
+/orders.json
+orders*.json.tmp
+
 # Maven
 target/
 *.log

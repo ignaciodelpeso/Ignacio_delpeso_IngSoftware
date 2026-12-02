@@ -1,33 +1,37 @@
 package demo2;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import demo2.controller.OrderController;
-import demo2.model.order;
-import demo2.view.OrderView;
+import java.nio.file.Path;
+
+import javax.swing.SwingUtilities;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.InputStream;
-import java.util.List;
+import demo2.controller.OrderController;
+import demo2.model.order;
+import demo2.repository.OrderRepository;
+import demo2.view.OrderView;
 
 public class Main {
 
-    public static void main(String[] args) throws Exception {
+    /** Fichero JSON que hace de base de datos (en la carpeta desde la que se ejecuta la app). */
+    public static final Path DATABASE_FILE = Path.of("orders.json");
+
+    public static void main(String[] args) {
         System.setProperty("org.slf4j.simpleLogger.defaultLogLevel", "debug");
         Logger log = LoggerFactory.getLogger(Main.class);
 
-        InputStream file = Main.class.getResourceAsStream("/orders.json");
+        OrderRepository repository = new OrderRepository(DATABASE_FILE);
+        log.debug("Orders database: {}", repository.getFile());
 
-        ObjectMapper mapper = new ObjectMapper();
-        List<order> orders = mapper.readValue(file, new TypeReference<List<order>>() {});
-
-        for (order o : orders) {
+        for (order o : repository.findAll()) {
             log.debug("Loaded order: {}", o.getId());
         }
 
-        // Initialize MVC
-        OrderView view = new OrderView();
-        new OrderController(view, orders);
+        // Initialize MVC (Swing debe crearse en su propio hilo)
+        SwingUtilities.invokeLater(() -> {
+            OrderView view = new OrderView();
+            new OrderController(view, repository);
+        });
     }
 }

@@ -1,5 +1,6 @@
 package demo2.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class article {
@@ -19,6 +20,7 @@ public class article {
         this.descuento = descuento;
     }
 
+    @JsonProperty("name")
     public String getNombre() {
         return nombre;
     }
@@ -28,6 +30,7 @@ public class article {
         this.nombre = nombre;
     }
 
+    @JsonProperty("quantity")
     public int getCantidad() {
         return cantidad;
     }
@@ -37,6 +40,7 @@ public class article {
         this.cantidad = cantidad;
     }
 
+    @JsonProperty("unitPrice")
     public double getPrecio() {
         return precio;
     }
@@ -46,6 +50,7 @@ public class article {
         this.precio = precio;
     }
 
+    @JsonProperty("discount")
     public double getDescuento() {
         return descuento;
     }
@@ -55,10 +60,12 @@ public class article {
         this.descuento = descuento;
     }
 
+    @JsonIgnore
     public double getGrossAmount() {
         return cantidad * precio;
     }
 
+    @JsonIgnore
     public double getDiscountedAmount() {
         double grossAmount = getGrossAmount();
         return grossAmount - (grossAmount * descuento / 100);
