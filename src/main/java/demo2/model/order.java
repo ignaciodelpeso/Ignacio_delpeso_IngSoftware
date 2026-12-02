@@ -1,6 +1,7 @@
 package demo2.model;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class order {
@@ -16,6 +17,7 @@ public class order {
         this.articulos = articulos;
     }
 
+    @JsonProperty("id")
     public String getId() {
         return IdPedido;
     }
@@ -25,6 +27,7 @@ public class order {
         this.IdPedido = IdPedido;
     }
 
+    @JsonProperty("articles")
     public List<article> getArticulos() {
         return articulos;
     }
@@ -34,6 +37,7 @@ public class order {
         this.articulos = articulos;
     }
 
+    @JsonIgnore
     public double getGrossTotal() {
         double total = 0;
 
@@ -44,6 +48,7 @@ public class order {
         return total;
     }
 
+    @JsonIgnore
     public double getDiscountedTotal() {
         double total = 0;
 
